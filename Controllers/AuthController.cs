@@ -24,9 +24,9 @@ namespace CommerceBackend.Controllers
             if (register == null) throw new ArgumentNullException(nameof(register));
 
             var result = await _authService.Register(register);
-            if (result != "OK")
+            if (!result.Success)
             {
-                return BadRequest(result);
+                return BadRequest(result.ErrorMessage);
             }
 
             return Ok($"Регистрация прошла успешно!");
@@ -41,9 +41,15 @@ namespace CommerceBackend.Controllers
             }
 
             var token = await _authService.Login(login);
+
+            if (!token.Success)
+            {
+                return BadRequest(token.ErrorMessage);
+            }
+            
             return Ok(new LoginResponse
             {
-                AccessToken = token
+                AccessToken = token.Value
             });
             
         }
@@ -57,9 +63,15 @@ namespace CommerceBackend.Controllers
             }
 
             var token = await _authService.CheckTelegramUser(telegram);
+
+            if (!token.Success)
+            {
+                return BadRequest(token.ErrorMessage);
+            }
+            
             return Ok(new LoginResponse
             {
-                AccessToken = token
+                AccessToken = token.Value
             });
         }
 
