@@ -54,7 +54,8 @@ namespace CommerceBackend
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
             builder.Services.AddSwaggerWithJwt();
-            builder.Services.AddScoped<AuthService>();
+            builder.Services.AddScoped<AuthService>();  
+            builder.Services.AddScoped<DownloadService>();  
             builder.Services.AddScoped<JwtTokenGenerator>();
             builder.Services.AddScoped<PasswordHash>();
 
@@ -79,8 +80,8 @@ namespace CommerceBackend
             app.UseHttpsRedirection();
 
             app.UseCors("Open");
-            app.UseAuthorization();
             app.UseAuthentication();
+            app.UseAuthorization();
 
             app.MapControllers();
 
